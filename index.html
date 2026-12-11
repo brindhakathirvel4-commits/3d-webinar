@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RJ Catering Service | Delicious Food. Beautiful Memories.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon: #681f2c;
+      --maroon-dark: #42121d;
+      --gold: #c79a48;
+      --gold-light: #ffdeaa;
+      --gold-dark: #7c5806;
+      --ink: #271900;
+      --cream: #fffaf2;
+      --beige: #f6f1e9;
+      --border: #e7e2da;
+      --text: #333333;
+      --muted: #615e58;
+      --error: #ba1a1a;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'DM Sans', Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg { display: block; max-width: 100%; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: 1152px; margin: 0 auto; padding: 0 24px; width: 100%; }
+
+    section { scroll-margin-top: 90px; }
+
+    /* ---------- Shared type ---------- */
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 8px;
+    }
+    .eyebrow.light { color: var(--gold-light); }
+
+    .h2 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 48px;
+      letter-spacing: -0.25px;
+      color: var(--maroon);
+    }
+    .h2.light { color: #fff; }
+
+    .lead {
+      font-size: 17px;
+      line-height: 28px;
+      color: var(--muted);
+    }
+
+    .center { text-align: center; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 32px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.25px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+      font-family: var(--font-sans);
+    }
+    .btn-gold { background: var(--gold); color: var(--ink); }
+    .btn-gold:hover { background: #b98a3a; }
+    .btn-outline-light {
+      background: rgba(66, 18, 29, 0.4);
+      border-color: var(--gold-light);
+      color: #fff;
+    }
+    .btn-outline-light:hover { background: rgba(255, 222, 170, 0.15); }
+    .btn-outline-maroon {
+      background: transparent;
+      border-color: var(--maroon);
+      color: var(--maroon);
+    }
+    .btn-outline-maroon:hover { background: var(--maroon); color: #fff; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .link-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.25px;
+      color: var(--maroon);
+    }
+    .link-arrow svg { width: 18px; height: 18px; }
+
+    .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+      position: relative;
+      z-index: 20;
+    }
+    .header-inner {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand-mark {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .brand-text strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--maroon);
+      line-height: 22.5px;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 20px;
+    }
+    .nav { display: flex; align-items: center; gap: 24px; }
+    .nav a {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.25px;
+      color: var(--text);
+      padding-bottom: 6px;
+      border-bottom: 2px solid transparent;
+    }
+    .nav a:hover { color: var(--maroon); }
+    .nav a.active { color: var(--maroon); border-bottom-color: var(--gold); }
+    .header-cta {
+      background: var(--gold);
+      color: var(--ink);
+      padding: 8px 24px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.25px;
+    }
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 44px; height: 44px;
+      align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--maroon);
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      background: var(--maroon-dark);
+      color: #fff;
+      padding: 0 64px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(66, 18, 29, 0.75);
+    }
+    .hero .container { position: relative; padding: 112px 24px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 56px;
+      line-height: 64px;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+    .hero h1 span { color: var(--gold); display: block; }
+    .hero p.lead { color: #fffaf2; font-size: 17px; max-width: 576px; }
+    .hero-actions { display: flex; gap: 16px; align-items: center; padding-top: 4px; flex-wrap: wrap; }
+
+    /* ---------- Service highlights bar ---------- */
+    .highlights {
+      background: var(--maroon);
+      border-top: 1px solid rgba(199, 154, 72, 0.25);
+      border-bottom: 1px solid rgba(199, 154, 72, 0.25);
+      padding: 33px 88px;
+    }
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .highlight { display: flex; gap: 16px; align-items: flex-start; }
+    .highlight svg { width: 28px; height: 28px; color: var(--gold-light); flex-shrink: 0; }
+    .highlight h3 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 22px;
+      line-height: 30px;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .highlight p { font-size: 15px; line-height: 24px; color: var(--gold-light); }
+
+    /* ---------- About ---------- */
+    .about {
+      background: var(--cream);
+      padding: 80px 88px;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      max-width: 1152px;
+      margin: 0 auto;
+    }
+    .about-image {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+      background: linear-gradient(135deg, #f6f1e9 0%, #e7d9bf 100%);
+      overflow: hidden;
+    }
+    .badge {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      background: var(--gold);
+      color: var(--ink);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.25px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+    }
+    .badge svg { width: 18px; height: 18px; }
+    .about-copy { display: flex; flex-direction: column; gap: 16px; }
+    .about-copy .h2 { font-size: 40px; }
+    .about-copy p.body-1 { font-size: 17px; line-height: 28px; color: var(--text); }
+    .about-copy p.body-2 { font-size: 15px; line-height: 24px; color: var(--muted); }
+    .about-copy .btn { align-self: flex-start; margin-top: 8px; }
+
+    /* ---------- Catering services ---------- */
+    .services {
+      background: var(--beige);
+      padding: 80px 64px;
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      max-width: 672px;
+      margin: 0 auto 32px;
+    }
+    .section-head .lead { font-size: 17px; }
+    .cards-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+    }
+    .card-img {
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, #fffaf2 0%, #ecdcc0 100%);
+    }
+    .card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+    .card-body .num {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: var(--gold-dark);
+      margin-bottom: 4px;
+    }
+    .card-body h3 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 26px;
+      color: var(--maroon);
+      margin-bottom: 4px;
+    }
+    .card-body p { font-size: 15px; line-height: 24px; color: var(--muted); }
+    .card-footer { margin-top: auto; padding-top: 2px; }
+
+    /* ---------- Why choose us ---------- */
+    .why {
+      background: #fff;
+      padding: 80px 64px;
+    }
+    .why .container { display: flex; flex-direction: column; gap: 32px; }
+    .why .h2 { text-align: center; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .feature {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+    }
+    .feature-icon {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--maroon);
+    }
+    .feature-icon svg { width: 22px; height: 22px; }
+    .feature h3 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 26px;
+      color: var(--maroon);
+      margin-bottom: 4px;
+    }
+    .feature p { font-size: 15px; line-height: 24px; color: var(--muted); }
+
+    /* ---------- Food gallery ---------- */
+    .gallery {
+      background: var(--cream);
+      padding: 80px 64px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .gallery-tile {
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, #f6f1e9 0%, #e7d9bf 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+      overflow: hidden;
+    }
+
+    /* ---------- Reviews ---------- */
+    .reviews {
+      background: var(--maroon);
+      padding: 80px 64px;
+    }
+    .reviews .section-head { margin-bottom: 32px; }
+    .reviews .eyebrow { color: var(--gold-light); }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .review {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+    }
+    .stars { display: flex; gap: 4px; color: var(--gold); }
+    .stars svg { width: 18px; height: 18px; fill: var(--gold); stroke: var(--gold); }
+    .review blockquote { font-size: 15px; line-height: 24px; color: var(--text); }
+    .review footer {
+      border-top: 1px solid var(--border);
+      padding-top: 9px;
+      display: flex;
+      flex-direction: column;
+    }
+    .review footer strong {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--maroon);
+      line-height: 26px;
+    }
+    .review footer span { font-size: 13px; color: var(--muted); line-height: 20px; }
+
+    /* ---------- FAQ ---------- */
+    .faq {
+      background: var(--beige);
+      padding: 80px 24px;
+    }
+    .faq-inner {
+      max-width: 768px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .faq-head { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+    .faq-list { display: flex; flex-direction: column; gap: 16px; }
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+      overflow: hidden;
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.25px;
+      color: var(--maroon);
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary svg { width: 24px; height: 24px; flex-shrink: 0; color: var(--maroon); transition: transform 0.2s; }
+    .faq-item[open] summary svg { transform: rotate(180deg); }
+    .faq-item .answer {
+      border-top: 1px solid var(--border);
+      padding: 9px 24px 16px;
+      font-size: 15px;
+      line-height: 24px;
+      color: var(--muted);
+    }
+
+    /* ---------- Contact / enquiry ---------- */
+    .contact {
+      background: var(--cream);
+      padding: 80px 88px;
+    }
+    .contact-grid {
+      max-width: 1152px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 24px; }
+    .contact-info .eyebrow { margin-bottom: 0; }
+    .contact-info .h2 { margin: 8px 0 0; }
+    .contact-info .lead { font-size: 17px; line-height: 28px; }
+    .contact-rows { display: flex; flex-direction: column; gap: 16px; padding-top: 8px; }
+    .contact-row { display: flex; align-items: center; gap: 16px; }
+    .contact-row .ic {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--maroon);
+      flex-shrink: 0;
+    }
+    .contact-row .ic svg { width: 18px; height: 18px; }
+    .contact-row small { display: block; font-size: 13px; color: var(--muted); line-height: 20px; }
+    .contact-row strong { display: block; font-size: 18px; font-weight: 600; color: var(--text); line-height: 26px; }
+
+    .form-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 33px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+    }
+    .form-card h3 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 28px;
+      line-height: 36px;
+      color: var(--maroon);
+    }
+    .enquiry-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 15px; font-weight: 600; letter-spacing: 0.25px; color: var(--text); }
+    .field label .req { color: var(--error); }
+    .field input {
+      width: 100%;
+      background: #fff;
+      border: 1px solid #cac6be;
+      border-radius: 8px;
+      padding: 11px 17px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field input::placeholder { color: var(--muted); }
+    .field input:focus { border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(104, 31, 44, 0.12); }
+    .form-submit { padding-top: 4px; }
+    .form-status {
+      font-size: 15px;
+      line-height: 24px;
+      padding: 12px 16px;
+      border-radius: 8px;
+    }
+    .form-status[hidden] { display: none; }
+    .form-status.success { background: #eef7ee; color: #1d5a24; border: 1px solid #bfe0c4; }
+    .form-status.error { background: #fdeeee; color: var(--error); border: 1px solid #f2c4c4; }
+    .form-status.info { background: var(--beige); color: var(--muted); border: 1px solid var(--border); }
+
+    /* ---------- CTA band ---------- */
+    .cta {
+      background: var(--maroon-dark);
+      padding: 64px 192px;
+      text-align: center;
+    }
+    .cta-inner { max-width: 896px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 0 24px; }
+    .cta h2 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 48px;
+      letter-spacing: -0.25px;
+      color: #fff;
+    }
+    .cta p { font-size: 17px; line-height: 28px; color: var(--gold-light); }
+    .cta .btn { margin-top: 4px; }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      background: var(--maroon-dark);
+      border-top: 1px solid rgba(199, 154, 72, 0.25);
+      color: var(--cream);
+      padding: 0 64px;
+    }
+    .footer-inner { max-width: 1152px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 24px; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 33px;
+      border-bottom: 1px solid rgba(199, 154, 72, 0.2);
+    }
+    .footer-brand { display: flex; flex-direction: column; gap: 16px; }
+    .footer-brand .brand { gap: 8px; }
+    .footer-brand .brand-mark { width: 40px; height: 40px; font-size: 18px; }
+    .footer-brand .brand-text strong { color: #fff; font-size: 22px; line-height: 30px; }
+    .footer-brand .tagline { font-size: 15px; line-height: 24px; color: var(--gold-light); }
+    .socials { display: flex; gap: 8px; padding-top: 4px; }
+    .socials a {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(199, 154, 72, 0.4);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold-light);
+      transition: background 0.2s;
+    }
+    .socials a:hover { background: rgba(199, 154, 72, 0.2); }
+    .socials svg { width: 18px; height: 18px; }
+    .footer-col h4 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 26px;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .footer-links a { font-size: 15px; line-height: 24px; color: var(--cream); }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-contact p { font-size: 15px; line-height: 24px; color: var(--cream); margin-bottom: 8px; }
+    .copyright { text-align: center; font-size: 13px; line-height: 20px; color: var(--gold-light); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1100px) {
+      .cards-4, .features { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid, .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero, .highlights, .about, .services, .why, .gallery, .reviews, .contact, .cta, .site-footer { padding-left: 32px; padding-right: 32px; }
+      .cta { padding-left: 32px; padding-right: 32px; }
+      .contact { padding-top: 64px; padding-bottom: 64px; }
+    }
+
+    @media (max-width: 900px) {
+      .menu-toggle { display: inline-flex; }
+      .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0; right: 0;
+        background: #fff;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 8px 24px 16px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+      }
+      .nav.open { display: flex; }
+      .nav a { padding: 12px 0; width: 100%; border-bottom: 1px solid var(--border); }
+      .nav a.active { border-bottom-color: var(--border); color: var(--gold-dark); }
+      .header-cta { display: none; }
+      .highlights-grid { grid-template-columns: 1fr; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+      .hero h1 { font-size: 42px; line-height: 50px; }
+      .h2, .cta h2 { font-size: 32px; line-height: 40px; }
+      .cta { padding-top: 56px; padding-bottom: 56px; }
+    }
+
+    @media (max-width: 600px) {
+      .hero, .highlights, .about, .services, .why, .gallery, .reviews, .contact, .faq, .cta, .site-footer { padding-left: 20px; padding-right: 20px; }
+      .hero .container { padding: 72px 0; }
+      .cards-4, .features, .gallery-grid, .reviews-grid { grid-template-columns: 1fr; padding: 0; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-card { padding: 24px; }
+      .hero-actions .btn { width: 100%; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-links { grid-template-columns: 1fr 1fr; }
+      .header-inner { height: 72px; }
+      .brand-text span { display: none; }
+      .highlights, .about, .services, .why, .gallery, .reviews, .contact, .faq { padding-top: 56px; padding-bottom: 56px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ 2. HEADER ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="RJ Catering Service home">
+        <span class="brand-mark">RJ</span>
+        <span class="brand-text">
+          <strong>RJ Catering Service</strong>
+          <span>Delicious Food. Beautiful Memories.</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="primaryNav" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQs</a>
+        <a href="#contact" class="active">Contact</a>
+      </nav>
+
+      <a href="#contact" class="header-cta">Book Now</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ 3. HERO ============ -->
+    <section class="hero" id="home">
+      <div class="container">
+        <p class="eyebrow light">Welcome to RJ Catering Service</p>
+        <h1>Delicious Food.<span>Beautiful Memories.</span></h1>
+        <p class="lead">Making every celebration special with delicious food, exceptional service and unforgettable experiences.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-gold">Book Your Event</a>
+          <a href="#services" class="btn btn-outline-light">Explore Services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. SERVICE HIGHLIGHTS ============ -->
+    <section class="highlights" aria-label="Service highlights">
+      <div class="highlights-grid">
+        <div class="highlight">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19l7-7"/></svg>
+          <div>
+            <h3>Quality Food</h3>
+            <p>Fresh ingredients and delicious flavours.</p>
+          </div>
+        </div>
+        <div class="highlight">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+          <div>
+            <h3>Special Occasions</h3>
+            <p>Making every celebration memorable.</p>
+          </div>
+        </div>
+        <div class="highlight">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+          <div>
+            <h3>Professional Service</h3>
+            <p>Dedicated service for every guest.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. ABOUT US ============ -->
+    <section class="about" id="about">
+      <div class="about-grid">
+        <div class="about-image" role="img" aria-label="Professionally prepared Indian catering dishes arranged on brass serveware">
+          <span class="badge">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+            RJ – Made with Love
+          </span>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">About Us</p>
+          <h2 class="h2">Creating Unforgettable<br>Moments Through Food</h2>
+          <p class="body-1">Welcome to RJ Catering Service! We believe that great food brings people together. We provide catering solutions for weddings, birthdays, corporate events and family celebrations.</p>
+          <p class="body-2">Our focus is on delicious food, quality ingredients, beautiful presentation and friendly service. We work to make every event special and memorable.</p>
+          <a href="#why" class="btn btn-outline-maroon">Know More</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. CATERING SERVICES ============ -->
+    <section class="services" id="services">
+      <div class="section-head">
+        <p class="eyebrow">Our Services</p>
+        <h2 class="h2">Our Catering Services</h2>
+        <p class="lead">Perfect food and service for every special occasion.</p>
+      </div>
+
+      <div class="cards-4">
+        <article class="card">
+          <div class="card-img" role="img" aria-label="Elegant Indian wedding buffet and dining setup"></div>
+          <div class="card-body">
+            <div>
+              <p class="num">01</p>
+              <h3>Wedding Catering</h3>
+              <p>Make your special day unforgettable with delicious food and elegant catering.</p>
+            </div>
+            <div class="card-footer">
+              <a href="#contact" class="link-arrow">Enquire Now <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img" role="img" aria-label="Birthday celebration catering table and party food"></div>
+          <div class="card-body">
+            <div>
+              <p class="num">02</p>
+              <h3>Birthday Catering</h3>
+              <p>Celebrate birthdays with tasty food and a wonderful dining experience.</p>
+            </div>
+            <div class="card-footer">
+              <a href="#contact" class="link-arrow">Enquire Now <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img" role="img" aria-label="Professional corporate buffet and business event catering"></div>
+          <div class="card-body">
+            <div>
+              <p class="num">03</p>
+              <h3>Corporate Catering</h3>
+              <p>Professional catering for office meetings, conferences and business events.</p>
+            </div>
+            <div class="card-footer">
+              <a href="#contact" class="link-arrow">Enquire Now <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img" role="img" aria-label="Traditional Indian family dining and festive food spread"></div>
+          <div class="card-body">
+            <div>
+              <p class="num">04</p>
+              <h3>Family Function Catering</h3>
+              <p>Enjoy memorable family gatherings with delicious food for everyone.</p>
+            </div>
+            <div class="card-footer">
+              <a href="#contact" class="link-arrow">Enquire Now <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 7. WHY CHOOSE US ============ -->
+    <section class="why" id="why">
+      <div class="container">
+        <h2 class="h2">More Than Just Catering</h2>
+        <div class="features">
+          <article class="feature">
+            <div class="feature-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19l7-7"/></svg>
+            </div>
+            <div>
+              <h3>Fresh Ingredients</h3>
+              <p>We focus on quality ingredients and delicious preparation.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+            </div>
+            <div>
+              <h3>Made With Care</h3>
+              <p>Every event receives attention and personal care.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+            </div>
+            <div>
+              <h3>Beautiful Presentation</h3>
+              <p>Food presentation that makes your event special.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <div>
+              <h3>Reliable Service</h3>
+              <p>Professional support to help your event run smoothly.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. FOOD GALLERY ============ -->
+    <section class="gallery" id="gallery">
+      <div class="section-head">
+        <p class="eyebrow">Our Food Gallery</p>
+        <h2 class="h2">A Feast for Your Eyes</h2>
+        <p class="lead">Explore some delicious food and catering inspiration.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-tile" role="img" aria-label="Traditional Indian dishes served in handcrafted copper bowls"></div>
+        <div class="gallery-tile" role="img" aria-label="Opulent Indian wedding buffet arrangement with floral accents"></div>
+        <div class="gallery-tile" role="img" aria-label="Vibrant vegetarian Indian festive meal spread on brassware"></div>
+        <div class="gallery-tile" role="img" aria-label="Aromatic saffron dum biryani garnished with cashews and mint"></div>
+        <div class="gallery-tile" role="img" aria-label="Traditional Indian desserts including gulab jamun and rasmalai"></div>
+        <div class="gallery-tile" role="img" aria-label="Artfully plated Indian catering starter platters with chutneys"></div>
+      </div>
+    </section>
+
+    <!-- ============ 9. CUSTOMER REVIEWS ============ -->
+    <section class="reviews" id="reviews">
+      <div class="section-head">
+        <p class="eyebrow">Customer Feedback</p>
+        <h2 class="h2 light">What Our Customers Say</h2>
+      </div>
+      <div class="reviews-grid">
+        <article class="review">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+          </div>
+          <blockquote>"The food was delicious and the service was wonderful. Our guests really enjoyed the experience."</blockquote>
+          <footer>
+            <strong>Happy Customer</strong>
+            <span>Wedding Event</span>
+          </footer>
+        </article>
+
+        <article class="review">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+          </div>
+          <blockquote>"Everything was well presented and the catering made our birthday celebration extra special."</blockquote>
+          <footer>
+            <strong>Happy Customer</strong>
+            <span>Birthday Event</span>
+          </footer>
+        </article>
+
+        <article class="review">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+          </div>
+          <blockquote>"Professional service and tasty food. We had a wonderful experience with the catering team."</blockquote>
+          <footer>
+            <strong>Happy Customer</strong>
+            <span>Family Function</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 10. FAQ ============ -->
+    <section class="faq" id="faq">
+      <div class="faq-inner">
+        <div class="faq-head">
+          <p class="eyebrow">Got Questions?</p>
+          <h2 class="h2">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What events do you provide catering for? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="answer">We provide catering for weddings, birthdays, corporate events and family functions.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How can I book your catering service? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="answer">[Answer to be added]</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I customise the catering menu? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="answer">[Answer to be added]</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How early should I book? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="answer">[Answer to be added]</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How can I get a catering quotation? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="answer">[Answer to be added]</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 11. CUSTOMER ENQUIRY & CONTACT ============ -->
+    <section class="contact" id="contact">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div>
+            <p class="eyebrow">Let's Plan Your Event</p>
+            <h2 class="h2">Make Your<br>Celebration Delicious!</h2>
+          </div>
+          <p class="lead">Tell us about your upcoming event. Send your enquiry and our catering team can get in touch with you.</p>
+
+          <div class="contact-rows">
+            <div class="contact-row">
+              <span class="ic">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+              </span>
+              <div>
+                <small>Phone Number</small>
+                <strong>+91 XXXXX XXXXX</strong>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="ic">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              </span>
+              <div>
+                <small>Email</small>
+                <strong>your-email@example.com</strong>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="ic">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </span>
+              <div>
+                <small>Location</small>
+                <strong>Your City, Tamil Nadu, India</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>Send Your Enquiry</h3>
+
+          <form class="enquiry-form" id="enquiryForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Customer Name <span class="req">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="Your email address" autocomplete="email" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" pattern="[0-9]{10}" title="Please enter a 10-digit mobile number" required>
+            </div>
+
+            <p class="form-status" id="formStatus" role="status" hidden></p>
+
+            <div class="form-submit">
+              <button type="submit" class="btn btn-gold" id="submitBtn">Submit Enquiry →</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 12. CALL TO ACTION ============ -->
+    <section class="cta">
+      <div class="cta-inner">
+        <h2>Let's Make Your Event Special!</h2>
+        <p>Get in touch with us to discuss your catering needs.</p>
+        <a href="#contact" class="btn btn-gold">Contact Us</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 13. FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-mark">RJ</span>
+            <span class="brand-text"><strong>RJ Catering Service</strong></span>
+          </div>
+          <p class="tagline">Delicious Food. Beautiful Memories.</p>
+          <div class="socials">
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H6.5v3H9v9h3.5v-9H15l.5-3h-3V7a1 1 0 0 1 1-1H15z"/></svg>
+            </a>
+            <a href="#" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.4-4.2A9 9 0 1 1 7.6 19.6z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Services</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#faq">FAQs</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+
+        <div class="footer-col footer-contact">
+          <h4>Contact Details</h4>
+          <p>+91 XXXXX XXXXX</p>
+          <p>your-email@example.com</p>
+          <p>Your City, Tamil Nadu, India</p>
+        </div>
+      </div>
+
+      <p class="copyright">© 2026 RJ Catering Service. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // ----- Mobile menu -----
+      var menuToggle = document.getElementById('menuToggle');
+      var nav = document.getElementById('primaryNav');
+      menuToggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      });
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          nav.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // ----- Enquiry form -> Google Sheets (Apps Script) -----
+      var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwRv31xDCVFLdyJ68avkOw6KNYP5U998NEky5JeydVkdCX4Zs2fg2IrRYeeAZzZuocE/exec";
+
+      var form = document.getElementById('enquiryForm');
+      var nameInput = document.getElementById('name');
+      var emailInput = document.getElementById('email');
+      var phoneInput = document.getElementById('phone');
+      var submitBtn = document.getElementById('submitBtn');
+      var statusEl = document.getElementById('formStatus');
+
+      function setStatus(message, type) {
+        statusEl.textContent = message;
+        statusEl.className = 'form-status ' + type;
+        statusEl.hidden = false;
+      }
+
+      function showSuccess() {
+        setStatus('Thank you! Your enquiry has been sent. Our team will be in touch soon.', 'success');
+        form.reset();
+        submitBtn.disabled = false;
+      }
+
+      function showError() {
+        setStatus('Sorry, something went wrong. Please try again.', 'error');
+        submitBtn.disabled = false;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        var params = new URLSearchParams({
+          name: nameInput.value.trim(),
+          email: emailInput.value.trim(),
+          phone: phoneInput.value.trim()
+        });
+
+        var url = SCRIPT_URL + "?" + params;
+
+        submitBtn.disabled = true;
+        setStatus('Sending your enquiry…', 'info');
+
+        fetch(url, { method: "GET", mode: "no-cors" })
+          .then(function () { showSuccess(); })
+          .catch(function () { showError(); });
+      });
+    })();
+  </script>
+</body>
+</html>
